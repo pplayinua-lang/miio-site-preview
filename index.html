@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>МІІО — Інклюзія без ілюзій</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700;800&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#314464; --navy-2:#28374f; --navy-3:#1f2b40; --navy-soft:#3d5178;
+    --yellow:#FFCE50; --yellow-d:#e0ac2a;
+    --ink:#314464; --muted:#576470; --bg:#f5f6f8;
+    --card:#ffffff; --line:#e6eaf1;
+    --shadow:0 4px 16px rgba(49,68,100,.08);
+    --shadow-lg:0 16px 40px rgba(23,32,51,.18);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:"Manrope",sans-serif; color:var(--ink); background:#fff; line-height:1.55; -webkit-font-smoothing:antialiased;}
+  h1,h2,h3,h4,.brand,.navlink,.btn,.tag,.eyebrow{font-family:"Roboto Condensed",sans-serif;}
+  h1,h2,h3,h4{font-weight:800; letter-spacing:.2px; color:var(--navy); text-transform:uppercase;}
+  a{color:inherit; text-decoration:none;}
+  svg{display:block;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 28px;}
+  .eyebrow{display:inline-flex; align-items:center; gap:8px; font-weight:700; font-size:12.5px; letter-spacing:2.5px; text-transform:uppercase; color:var(--navy); background:transparent; border:1.5px solid var(--yellow-d); padding:6px 14px; border-radius:999px; margin-bottom:18px;}
+  .eyebrow-light{color:#fff; border-color:rgba(255,255,255,.55);}
+
+  /* ---------- header ---------- */
+  header{position:sticky; top:0; z-index:50; background:rgba(255,255,255,.94); backdrop-filter:blur(8px); border-bottom:1px solid var(--line);}
+  .nav{display:flex; align-items:center; gap:28px; padding:16px 0;}
+  .brand{display:flex; align-items:center; gap:12px; margin-right:8px;}
+  .brand .mark{width:42px; height:42px; border-radius:10px; background:var(--navy); color:var(--yellow); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:19px;}
+  .brand .name{font-weight:800; font-size:15px; letter-spacing:.5px; line-height:1.15; text-transform:uppercase;}
+  .brand .name span{display:block; font-family:"Manrope",sans-serif; font-weight:500; font-size:11px; letter-spacing:1.5px; color:var(--muted); text-transform:uppercase;}
+  nav.links{display:flex; gap:28px; flex:1;}
+  .navlink{font-size:14px; font-weight:700; letter-spacing:.3px; text-transform:uppercase; color:var(--muted); padding:6px 0; border-bottom:2px solid transparent; white-space:nowrap;}
+  .navlink:hover{color:var(--navy); border-color:var(--yellow-d);}
+  .btn{display:inline-flex; align-items:center; gap:8px; font-weight:800; font-size:14px; letter-spacing:.4px; text-transform:uppercase; padding:12px 22px; border-radius:999px; border:none; cursor:pointer;}
+  .btn-primary{background:var(--yellow); color:var(--navy); box-shadow:0 6px 18px rgba(255,206,80,.3);}
+  .btn-primary:hover{background:var(--yellow-d);}
+  .btn-ghost{background:transparent; color:var(--navy); border:1.5px solid var(--navy);}
+  .btn-ghost:hover{background:var(--navy); color:#fff;}
+  .btn-ghost-light{background:transparent; color:#fff; border:1.5px solid rgba(255,255,255,.55);}
+  .btn-ghost-light:hover{background:rgba(255,255,255,.12); border-color:#fff;}
+  .btn-sm{padding:9px 16px; font-size:12px;}
+
+  /* ---------- section shell ---------- */
+  section{padding:88px 0;}
+  .section-head{max-width:640px; margin-bottom:44px;}
+  .section-head h2{font-size:30px; margin-bottom:12px;}
+  .section-head p{color:var(--muted); font-size:15px;}
+  .section-alt{background:var(--bg);}
+  .section-navy{background:var(--navy);}
+  .kicker{display:flex; align-items:center; gap:24px; justify-content:space-between; flex-wrap:wrap; margin-bottom:44px;}
+  .kicker .section-head{margin-bottom:0;}
+
+  /* ================= BLOCK 1 — HERO ================= */
+  .hero{background:linear-gradient(160deg, var(--navy) 0%, var(--navy-3) 100%); color:#fff; padding:80px 0 84px; position:relative; overflow:hidden;}
+  .hero::after{content:""; position:absolute; right:-140px; top:-160px; width:420px; height:420px; border-radius:50%; background:rgba(255,206,80,.06);}
+  .hero-grid{display:grid; grid-template-columns:1.05fr .95fr; gap:56px; align-items:center; position:relative;}
+  .hero h1{color:#fff; font-size:48px; line-height:1.08; margin-bottom:18px;}
+  .hero p.lead{font-size:17px; color:#c3cce0; max-width:480px; margin-bottom:32px;}
+  .hero-actions{display:flex; gap:14px; flex-wrap:wrap;}
+
+  .assess-mock{background:var(--navy-2); border:1px solid rgba(255,255,255,.08); border-radius:20px; padding:28px 26px; box-shadow:var(--shadow-lg);}
+  .mock-top{display:flex; align-items:center; justify-content:space-between; margin-bottom:16px;}
+  .mock-tag{font-size:11px; font-weight:700; letter-spacing:1.6px; text-transform:uppercase; color:#9fadc6;}
+  .mock-tag-accent{background:var(--yellow); color:var(--navy); padding:4px 10px; border-radius:999px; letter-spacing:.5px;}
+  .mock-title{color:#fff; font-size:19px; text-transform:none; margin-bottom:20px;}
+  .mock-row{display:grid; grid-template-columns:150px 1fr 40px; align-items:center; gap:12px; margin-bottom:14px; font-size:13px; color:#cfd7e6;}
+  .mock-bar{height:7px; border-radius:5px; background:rgba(255,255,255,.12);}
+  .mock-bar i{display:block; height:100%; border-radius:5px; background:var(--yellow);}
+  .mock-row b{color:#fff; font-family:"Roboto Condensed",sans-serif; font-size:13px; text-align:right;}
+  .mock-foot{display:flex; justify-content:space-between; margin-top:18px; padding-top:16px; border-top:1px solid rgba(255,255,255,.1); font-size:11.5px; color:#8fa0bd; letter-spacing:.5px; text-transform:uppercase;}
+
+  /* ================= BLOCK 2 — PHILOSOPHY ================= */
+  .philosophy-intro{display:grid; grid-template-columns:.9fr 1.1fr; gap:56px; align-items:start; margin-bottom:56px;}
+  .philosophy-intro p{font-size:16px; color:var(--muted);}
+  .pillars{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+  .pillar-card{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:28px 24px;}
+  .pillar-icon{width:48px; height:48px; border-radius:12px; background:var(--navy); color:var(--yellow); display:flex; align-items:center; justify-content:center; margin-bottom:20px;}
+  .pillar-icon svg{width:24px; height:24px;}
+  .pillar-card h4{font-size:16px; text-transform:none; margin-bottom:8px;}
+  .pillar-card p{font-size:13.5px; color:var(--muted);}
+
+  /* ================= BLOCK 3 — FOR WHOM ================= */
+  .cards4{display:grid; grid-template-columns:repeat(4,1fr); gap:20px;}
+  .spec-card{background:var(--card); border-radius:14px; box-shadow:var(--shadow); padding:24px 22px; border-top:3px solid var(--yellow); transition:transform .15s, box-shadow .15s;}
+  .spec-card:hover{transform:translateY(-4px); box-shadow:var(--shadow-lg);}
+  .spec-card .idx{font-family:"Roboto Condensed",sans-serif; font-weight:800; font-size:13px; letter-spacing:1.5px; color:var(--yellow-d); margin-bottom:10px;}
+  .spec-card h4{font-size:16.5px; text-transform:none; line-height:1.25; margin-bottom:12px;}
+  .spec-card .pain-lbl{font-size:11px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; color:var(--muted); margin-bottom:4px;}
+  .spec-card .pain-txt{font-size:13px; color:var(--muted); margin-bottom:14px; min-height:52px;}
+  .tag-row{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:16px;}
+  .tag{font-size:11px; font-weight:700; letter-spacing:.3px; text-transform:uppercase; background:#eef2f8; color:var(--navy); padding:5px 10px; border-radius:999px;}
+  .spec-card .more{font-size:12.5px; font-weight:800; letter-spacing:.3px; text-transform:uppercase; color:var(--navy);}
+
+  /* ================= BLOCK 4 — ECOSYSTEM ================= */
+  .cards4b{display:grid; grid-template-columns:repeat(4,1fr); gap:22px;}
+  .fmt-card{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:26px 22px; display:flex; flex-direction:column; gap:12px;}
+  .fmt-card .num{font-family:"Roboto Condensed",sans-serif; font-weight:800; font-size:26px; color:transparent; -webkit-text-stroke:1.4px var(--navy); letter-spacing:1px;}
+  .fmt-card h4{font-size:16px; text-transform:none;}
+  .fmt-card p{font-size:13.5px; color:var(--muted); flex:1;}
+  .fmt-card .more{font-size:12.5px; font-weight:800; letter-spacing:.3px; text-transform:uppercase; color:var(--navy); margin-top:4px;}
+  .fmt-card.highlight{border-color:var(--yellow-d); background:#fffdf6;}
+
+  /* ================= BLOCK 5 — COUNCIL ================= */
+  .council-card{background:var(--card); border-radius:16px; box-shadow:var(--shadow); padding:22px; text-align:center; transition:transform .15s, box-shadow .15s;}
+  .council-card:hover{transform:translateY(-4px); box-shadow:var(--shadow-lg);}
+  .ph-round{width:96px; height:96px; border-radius:50%; margin:0 auto 16px; background:linear-gradient(150deg,#eef1f6,#e3e8f0); display:flex; align-items:center; justify-content:center; color:#9aa6ba; font-size:10px; font-weight:700; letter-spacing:1px; text-transform:uppercase; text-align:center; border:1px dashed #c7cfdc;}
+  .council-card h4{font-size:16px; margin-bottom:6px; text-transform:none;}
+  .cred{display:inline-block; font-size:11px; font-weight:800; letter-spacing:.5px; text-transform:uppercase; color:var(--navy); border:1.3px solid var(--navy); padding:4px 10px; border-radius:999px; margin-bottom:12px;}
+  .council-card .methods{font-size:12px; color:var(--muted); margin-bottom:14px;}
+  .council-card .methods b{color:var(--navy); font-weight:700;}
+
+  /* ================= BLOCK 6 — CASES ================= */
+  .cards3{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+  .case-card{background:var(--card); border-radius:16px; box-shadow:var(--shadow); padding:26px; border-top:3px solid var(--navy);}
+  .case-card h4{font-size:16.5px; text-transform:none; margin-bottom:10px; line-height:1.25;}
+  .case-card p.q{font-size:13.5px; color:var(--muted); margin-bottom:18px;}
+  .metric-strip{background:#eef2f8; border-radius:10px; padding:12px 14px; margin-bottom:16px;}
+  .metric-strip .lbl{font-size:11px; font-weight:700; letter-spacing:.5px; text-transform:uppercase; color:var(--muted); margin-bottom:4px;}
+  .metric-strip .val{font-family:"Roboto Condensed",sans-serif; font-weight:800; font-size:16px; color:var(--navy);}
+  .metric-strip .val .arrow{color:var(--yellow-d); margin:0 4px;}
+  .case-cred{font-size:11.5px; font-weight:700; letter-spacing:.3px; text-transform:uppercase; color:var(--muted);}
+
+  /* ================= BLOCK 7 — LEAD MAGNET ================= */
+  .lm-grid{display:grid; grid-template-columns:.8fr 1.2fr; gap:56px; align-items:center;}
+  .guide-mock{position:relative; width:100%; max-width:320px; height:380px; margin:0 auto;}
+  .guide-page{position:absolute; inset:0; border-radius:16px;}
+  .gp-3{background:#e2e7f0; transform:rotate(-7deg); box-shadow:var(--shadow);}
+  .gp-2{background:#fff; border:1px solid var(--line); transform:rotate(-2.5deg); box-shadow:var(--shadow);}
+  .gp-1{background:var(--navy); color:#fff; padding:26px; display:flex; flex-direction:column; gap:16px; box-shadow:var(--shadow-lg);}
+  .guide-label{align-self:flex-start; font-size:11px; font-weight:800; letter-spacing:2px; text-transform:uppercase; background:var(--yellow); color:var(--navy); padding:5px 10px; border-radius:999px;}
+  .gp-1 h4{color:#fff; font-size:19px; text-transform:none; line-height:1.3;}
+  .guide-lines{display:flex; flex-direction:column; gap:11px; margin-top:auto;}
+  .gline{display:flex; align-items:center; gap:10px; font-size:13px; color:#cfd7e6;}
+  .gline i{width:15px; height:15px; border-radius:4px; border:1.5px solid var(--yellow); flex:none;}
+  .lm-form{display:flex; gap:10px; margin-top:26px; flex-wrap:wrap;}
+  .lm-form input{flex:1; min-width:220px; padding:14px 16px; border-radius:10px; border:1.5px solid var(--line); font-family:"Manrope",sans-serif; font-size:14px;}
+  .lm-note{font-size:12px; color:var(--muted); margin-top:12px;}
+
+  /* ================= ARTICLES / KNOWLEDGE BASE ================= */
+  .article-card{background:var(--card); border:1px solid var(--line); border-radius:16px; overflow:hidden; display:flex; flex-direction:column; transition:transform .15s, box-shadow .15s;}
+  .article-card:hover{transform:translateY(-4px); box-shadow:var(--shadow-lg);}
+  .article-cover{height:150px; background:linear-gradient(150deg,#eef1f6,#e3e8f0); border-bottom:1px solid var(--line); display:flex; align-items:center; justify-content:center; color:#9aa6ba; font-size:11.5px; font-weight:700; letter-spacing:1px; text-transform:uppercase; text-align:center;}
+  .article-body{padding:20px 22px 22px; display:flex; flex-direction:column; gap:10px; flex:1;}
+  .article-tag{align-self:flex-start; font-size:11px; font-weight:800; letter-spacing:.5px; text-transform:uppercase; border:1.3px solid var(--yellow-d); color:var(--navy); padding:4px 10px; border-radius:999px;}
+  .article-body h4{font-size:16px; text-transform:none; line-height:1.32;}
+  .article-meta{font-size:12.5px; color:var(--muted); margin-top:auto; padding-top:12px; border-top:1px solid var(--line);}
+  .article-meta b{color:var(--navy); font-weight:700;}
+
+  /* ================= CENTERS MAP TEASER ================= */
+  .centers-grid{display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center;}
+  .map-wrap{position:relative; background:var(--card); border:1px solid var(--line); border-radius:20px; padding:34px; display:flex; align-items:center; justify-content:center; min-height:340px;}
+  .map-wrap svg{width:100%; height:auto; max-width:280px;}
+  .map-pin{position:absolute; width:13px; height:13px; border-radius:50%; background:var(--yellow); border:2px solid var(--navy); box-shadow:0 0 0 5px rgba(255,206,80,.22);}
+  .map-caption{position:absolute; bottom:18px; left:0; right:0; text-align:center; font-size:11.5px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:#9aa6ba;}
+  .center-list{display:flex; flex-direction:column; gap:16px; margin-bottom:24px;}
+  .center-card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 20px; display:flex; align-items:center; justify-content:space-between; gap:16px;}
+  .center-card h4{font-size:15.5px; text-transform:none; margin-bottom:4px;}
+  .center-card .city{font-size:12.5px; color:var(--muted);}
+  .center-badge{font-size:10.5px; font-weight:800; letter-spacing:.4px; text-transform:uppercase; color:var(--navy); border:1.3px solid var(--navy); padding:5px 10px; border-radius:999px; white-space:nowrap; flex:none;}
+
+  /* ================= BLOCK 8 — FOOTER ================= */
+  footer{background:var(--navy-2); color:#cfd7e6; padding:56px 0 24px;}
+  .foot-grid{display:grid; grid-template-columns:1.3fr 1fr 1fr 1fr; gap:36px; margin-bottom:40px;}
+  .foot-grid h5{font-family:"Roboto Condensed",sans-serif; font-size:13px; letter-spacing:1.5px; text-transform:uppercase; color:#8fa0bd; margin-bottom:16px;}
+  .foot-grid a{display:block; font-size:14px; margin-bottom:10px; color:#cfd7e6;}
+  .foot-grid a:hover{color:var(--yellow);}
+  .foot-social{display:flex; gap:10px; margin-top:6px;}
+  .soc{width:34px; height:34px; border-radius:9px; background:rgba(255,255,255,.08); display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:800; letter-spacing:.3px;}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.1); padding-top:20px; display:flex; justify-content:space-between; font-size:12.5px; color:#8fa0bd; flex-wrap:wrap; gap:10px;}
+  .foot-bottom a{color:#8fa0bd;}
+  .foot-bottom a:hover{color:var(--yellow);}
+
+  @media (max-width:960px){
+    .hero-grid, .philosophy-intro, .lm-grid, .centers-grid{grid-template-columns:1fr;}
+    .pillars, .cards4, .cards4b, .cards3{grid-template-columns:1fr 1fr;}
+    .foot-grid{grid-template-columns:1fr 1fr;}
+    nav.links{display:none;}
+    .hero h1{font-size:36px;}
+    .center-list{margin-bottom:0;}
+  }
+  @media (max-width:600px){
+    .pillars, .cards4, .cards4b, .cards3{grid-template-columns:1fr;}
+    section{padding:64px 0;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand">
+      <div class="mark">МІ</div>
+      <div class="name">МІІО<span>Інститут Інклюзивної Освіти</span></div>
+    </div>
+    <nav class="links">
+      <a class="navlink" href="#philosophy">Про інститут</a>
+      <a class="navlink" href="#programs">Освітні програми</a>
+      <a class="navlink" href="#forwhom">Для кого</a>
+      <a class="navlink" href="#articles">Статті</a>
+      <a class="navlink" href="#centers">Карта центрів</a>
+      <a class="navlink" href="#contacts">Контакти</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-primary btn-sm" href="#programs">Обрати освітню програму</a>
+    </div>
+  </div>
+</header>
+
+<!-- ============ BLOCK 1 — HERO ============ -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow eyebrow-light">Міжнародний інститут</span>
+      <h1>Інклюзія без ілюзій.</h1>
+      <p class="lead">Міжнародні стандарти та доказові практики для фахівців, що працюють з розвитком та поведінкою.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#programs">Обрати освітню програму</a>
+        <a class="btn btn-ghost-light" href="#leadmagnet">Завантажити протокол діагностики (безкоштовно)</a>
+      </div>
+    </div>
+    <div class="assess-mock">
+      <div class="mock-top">
+        <span class="mock-tag">Протокол оцінювання</span>
+        <span class="mock-tag mock-tag-accent">EBP</span>
+      </div>
+      <h4 class="mock-title">Шкала сенсорної реактивності</h4>
+      <div class="mock-row"><span>Тактильна чутливість</span><div class="mock-bar"><i style="width:64%"></i></div><b>3/5</b></div>
+      <div class="mock-row"><span>Вестибулярна регуляція</span><div class="mock-bar"><i style="width:40%"></i></div><b>2/5</b></div>
+      <div class="mock-row"><span>Пропріоцепція</span><div class="mock-bar"><i style="width:80%"></i></div><b>4/5</b></div>
+      <div class="mock-row"><span>Слухова обробка</span><div class="mock-bar"><i style="width:52%"></i></div><b>2.5/5</b></div>
+      <div class="mock-foot"><span>Валідований інструмент</span><span>Версія 2.4</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BLOCK 2 — PHILOSOPHY ============ -->
+<section id="philosophy">
+  <div class="wrap">
+    <div class="philosophy-intro">
+      <div>
+        <span class="eyebrow">Наша філософія</span>
+        <h2 style="font-size:30px;">Чому «без ілюзій»?</h2>
+      </div>
+      <p>Ми залишаємо інтуїцію в минулому. Успішна терапія та інклюзія будуються не на відчутті «здається, працює», а на вимірюваних даних, чітких протоколах і міжнародних стандартах доказової практики (EBP). Кожна освітня програма МІІО спирається на інструмент, який можна відтворити, перевірити й оцінити в динаміці.</p>
+    </div>
+    <div class="pillars">
+      <div class="pillar-card">
+        <div class="pillar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3h6v3H9z"/><path d="M8.5 13l2 2 4-4"/></svg></div>
+        <h4>Доказові методики (EBP)</h4>
+        <p>Тільки методи з підтвердженою науковою базою — жодних інтуїтивних практик без джерела.</p>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+        <h4>Вимірюваний результат</h4>
+        <p>Кожен курс дає протокол оцінки прогресу — до і після, а не суб'єктивне «стало краще».</p>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="16.5" cy="9.5" r="2.3"/><path d="M4 19c0-3 2.4-5 5-5s5 2 5 5"/><path d="M14.3 19c0-2.2 1.6-3.9 3.7-4.2"/></svg></div>
+        <h4>Супервізійна підтримка</h4>
+        <p>Фахівець не залишається сам на сам зі складним кейсом — регулярний розбір із супервізором.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BLOCK 3 — FOR WHOM ============ -->
+<section id="forwhom" class="section-alt">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Для кого ця платформа</span>
+      <h2>Оберіть свою спеціалізацію</h2>
+      <p>Кожен напрям — це конкретні виклики практики й інструменти, що закривають саме їх.</p>
+    </div>
+    <div class="cards4">
+      <div class="spec-card">
+        <div class="idx">01 · Логопедія</div>
+        <h4>Мовні терапевти та логопеди</h4>
+        <div class="pain-lbl">Типовий виклик</div>
+        <p class="pain-txt">Складно запустити функціональну комунікацію в дитини без вербального мовлення.</p>
+        <div class="tag-row"><span class="tag">АДК / AAC</span><span class="tag">PECS</span></div>
+        <a class="more" href="#programs">Дивитись програми →</a>
+      </div>
+      <div class="spec-card">
+        <div class="idx">02 · Поведінковий аналіз</div>
+        <h4>Поведінкові фахівці (ABA)</h4>
+        <div class="pain-lbl">Типовий виклик</div>
+        <p class="pain-txt">Небажана поведінка заважає навчанню, а причина її виникнення неочевидна.</p>
+        <div class="tag-row"><span class="tag">ABA-протоколи</span><span class="tag">FBA</span></div>
+        <a class="more" href="#programs">Дивитись програми →</a>
+      </div>
+      <div class="spec-card">
+        <div class="idx">03 · Психологія</div>
+        <h4>Психологи та нейропсихологи</h4>
+        <div class="pain-lbl">Типовий виклик</div>
+        <p class="pain-txt">Складна діагностика розвитку та тривожні родини, яким бракує чіткого плану.</p>
+        <div class="tag-row"><span class="tag">Діагностичні шкали</span><span class="tag">Робота з родиною</span></div>
+        <a class="more" href="#programs">Дивитись програми →</a>
+      </div>
+      <div class="spec-card">
+        <div class="idx">04 · Сенсорна інтеграція</div>
+        <h4>SI-терапевти та ерготерапевти</h4>
+        <div class="pain-lbl">Типовий виклик</div>
+        <p class="pain-txt">Сенсорні дефіцити ускладнюють побутові навички та щоденну саморегуляцію.</p>
+        <div class="tag-row"><span class="tag">Сенсорні дієти</span><span class="tag">Організація простору</span></div>
+        <a class="more" href="#programs">Дивитись програми →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BLOCK 4 — ECOSYSTEM ============ -->
+<section id="programs">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Що пропонуємо</span>
+      <h2>Екосистема рішень</h2>
+      <p>Формати навчання під різну глибину занурення — від разового інструменту до довгострокової супервізії.</p>
+    </div>
+    <div class="cards4b">
+      <div class="fmt-card">
+        <div class="num">01</div>
+        <h4>Кваліфікаційні курси</h4>
+        <p>Глибоке навчання методикам із сертифікатом за результатами оцінювання.</p>
+        <a class="more" href="#">Дивитись →</a>
+      </div>
+      <div class="fmt-card">
+        <div class="num">02</div>
+        <h4>Супервізійні групи</h4>
+        <p>Регулярні онлайн-зустрічі для розбору складних кейсів із практики.</p>
+        <a class="more" href="#">Дивитись →</a>
+      </div>
+      <div class="fmt-card highlight" id="tools">
+        <div class="num">03</div>
+        <h4>Бібліотека доказових інструментів</h4>
+        <p>Перекладені міжнародні шкали, бланки, протоколи та чеклисти — частина безкоштовна, частина в кошику.</p>
+        <a class="more" href="#leadmagnet">Дивитись →</a>
+      </div>
+      <div class="fmt-card">
+        <div class="num">04</div>
+        <h4>Практичні інтенсиви</h4>
+        <p>Вузькопрофільні вебінари від світових практиків, напр. «Введення PECS на етапі X».</p>
+        <a class="more" href="#">Дивитись →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BLOCK 5 — EXPERT COUNCIL ============ -->
+<section id="council" class="section-alt">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Хто навчає</span>
+      <h2>Експертна рада</h2>
+      <p>Сертифіковані практики, кожен представляє конкретні доказові методики.</p>
+    </div>
+    <div class="cards4">
+      <div class="council-card">
+        <div class="ph-round">ФОТО</div>
+        <h4>Ольга Демченко</h4>
+        <span class="cred">BCBA</span>
+        <div class="methods">Представляє: <b>ABA · VB-MAPP</b></div>
+        <a class="btn btn-ghost btn-sm" href="miio-expert.html" style="width:100%; justify-content:center;">Профіль</a>
+      </div>
+      <div class="council-card">
+        <div class="ph-round">ФОТО</div>
+        <h4>Роман Кузьменко</h4>
+        <span class="cred">SIPT-сертифікат</span>
+        <div class="methods">Представляє: <b>Ayres SI</b></div>
+        <a class="btn btn-ghost btn-sm" href="miio-expert.html" style="width:100%; justify-content:center;">Профіль</a>
+      </div>
+      <div class="council-card">
+        <div class="ph-round">ФОТО</div>
+        <h4>Ганна Савчук</h4>
+        <span class="cred">PECS Level 2</span>
+        <div class="methods">Представляє: <b>PECS · AAC</b></div>
+        <a class="btn btn-ghost btn-sm" href="miio-expert.html" style="width:100%; justify-content:center;">Профіль</a>
+      </div>
+      <div class="council-card">
+        <div class="ph-round">ФОТО</div>
+        <h4>Максим Іванов</h4>
+        <span class="cred">Нейропсихолог</span>
+        <div class="methods">Представляє: <b>NEPSY-II</b></div>
+        <a class="btn btn-ghost btn-sm" href="miio-expert.html" style="width:100%; justify-content:center;">Профіль</a>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top:32px;">
+      <a class="btn btn-ghost" href="#">Уся експертна рада →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BLOCK 6 — CASES ============ -->
+<section id="cases">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Практика, а не емоції</span>
+      <h2>Результати, які можна виміряти.</h2>
+      <p>Міні-кейси з супервізій — конкретна методика, конкретна динаміка.</p>
+    </div>
+    <div class="cards3">
+      <div class="case-card">
+        <h4>Запуск функціональної комунікації</h4>
+        <p class="q">Як курс з АДК допоміг запустити комунікацію у дитини з РАС. Досвід мовного терапевта Олени.</p>
+        <div class="metric-strip">
+          <div class="lbl">Спонтанні комунікативні спроби</div>
+          <div class="val">2 / день <span class="arrow">→</span> 18 / день <span style="color:var(--muted); font-weight:400;">за 6 тижнів</span></div>
+        </div>
+        <div class="case-cred">Мовний терапевт · АДК/AAC</div>
+      </div>
+      <div class="case-card">
+        <h4>Зниження проблемної поведінки</h4>
+        <p class="q">Функціональний аналіз поведінки (FBA) допоміг скоротити епізоди самопошкодження на уроках.</p>
+        <div class="metric-strip">
+          <div class="lbl">Епізоди на тиждень</div>
+          <div class="val">14 <span class="arrow">→</span> 3 <span style="color:var(--muted); font-weight:400;">за 8 тижнів</span></div>
+        </div>
+        <div class="case-cred">Поведінковий аналітик · ABA</div>
+      </div>
+      <div class="case-card">
+        <h4>Сенсорна дієта вдома</h4>
+        <p class="q">Побудова індивідуальної сенсорної дієти скоротила час на саморегуляцію дитини після школи.</p>
+        <div class="metric-strip">
+          <div class="lbl">Час на саморегуляцію</div>
+          <div class="val">40 хв <span class="arrow">→</span> 12 хв</div>
+        </div>
+        <div class="case-cred">Ерготерапевт · SI</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ARTICLES / KNOWLEDGE BASE ============ -->
+<section id="articles" class="section-alt">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">База знань</span>
+      <h2>Статті</h2>
+      <p>Перекладені міжнародні дослідження, розбори методик і практичні гайди — фундамент EBP-позиції інституту.</p>
+    </div>
+    <div class="cards3">
+      <div class="article-card">
+        <div class="article-cover">ОБКЛАДИНКА</div>
+        <div class="article-body">
+          <span class="article-tag">Сенсорна інтеграція</span>
+          <h4>Валідність шкали сенсорної реактивності: що каже дослідження 2023 року</h4>
+          <div class="article-meta">Автор: <b>Роман Кузьменко</b> · 12 травня 2026</div>
+        </div>
+      </div>
+      <div class="article-card">
+        <div class="article-cover">ОБКЛАДИНКА</div>
+        <div class="article-body">
+          <span class="article-tag">АДК / AAC</span>
+          <h4>PECS проти інших систем АДК: порівняльний огляд ефективності</h4>
+          <div class="article-meta">Автор: <b>Ганна Савчук</b> · 3 квітня 2026</div>
+        </div>
+      </div>
+      <div class="article-card">
+        <div class="article-cover">ОБКЛАДИНКА</div>
+        <div class="article-body">
+          <span class="article-tag">ABA</span>
+          <h4>Функціональний аналіз поведінки: покроковий протокол для класу</h4>
+          <div class="article-meta">Автор: <b>Ольга Демченко</b> · 20 лютого 2026</div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top:32px;">
+      <a class="btn btn-ghost" href="#">Всі статті →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CENTERS MAP TEASER ============ -->
+<section id="centers">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Мережа МІІО</span>
+      <h2>Знайдіть сертифікований центр</h2>
+      <p>Каталог і карта закладів, що пройшли сертифікацію МІІО. Повна інтерактивна карта — у наступній фазі.</p>
+    </div>
+    <div class="centers-grid">
+      <div class="map-wrap">
+        <svg viewBox="0 0 300 220" fill="none" stroke="#c7cfdc" stroke-width="2">
+          <path d="M42 58 L88 34 L140 30 L188 42 L228 36 L262 58 L270 88 L250 96 L256 118 L230 132 L236 156 L206 176 L178 168 L150 184 L120 178 L96 190 L70 170 L54 150 L60 126 L38 108 L46 84 Z" />
+        </svg>
+        <span class="map-pin" style="top:34%; left:44%;" title="Київ"></span>
+        <span class="map-pin" style="top:38%; left:24%;" title="Львів"></span>
+        <span class="map-pin" style="top:46%; left:66%;" title="Харків"></span>
+        <span class="map-pin" style="top:70%; left:40%;" title="Одеса"></span>
+        <span class="map-caption">Карта України · спрощений контур</span>
+      </div>
+      <div>
+        <div class="center-list">
+          <div class="center-card">
+            <div>
+              <h4>Центр «Гармонія»</h4>
+              <div class="city">Київ</div>
+            </div>
+            <span class="center-badge">МІІО · Рівень 2</span>
+          </div>
+          <div class="center-card">
+            <div>
+              <h4>Центр «Крок за кроком»</h4>
+              <div class="city">Львів</div>
+            </div>
+            <span class="center-badge">МІІО · Рівень 1</span>
+          </div>
+          <div class="center-card">
+            <div>
+              <h4>Центр «Промінь»</h4>
+              <div class="city">Одеса</div>
+            </div>
+            <span class="center-badge">МІІО · Рівень 2</span>
+          </div>
+        </div>
+        <a class="btn btn-ghost" href="#">Уся карта центрів →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BLOCK 7 — LEAD MAGNET ============ -->
+<section id="leadmagnet" class="section-alt">
+  <div class="wrap lm-grid">
+    <div class="guide-mock">
+      <div class="guide-page gp-3"></div>
+      <div class="guide-page gp-2"></div>
+      <div class="guide-page gp-1">
+        <span class="guide-label">Чеклист</span>
+        <h4>Організація терапевтичного середовища</h4>
+        <div class="guide-lines">
+          <div class="gline"><i></i>Зонування простору</div>
+          <div class="gline"><i></i>Сенсорна безпека</div>
+          <div class="gline"><i></i>Матеріали для регуляції</div>
+          <div class="gline"><i></i>Протокол супервізії</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <span class="eyebrow">Безкоштовний матеріал</span>
+      <h2 style="font-size:28px;">Перший крок до стандартів</h2>
+      <p style="color:var(--muted); font-size:15px; max-width:520px; margin-top:14px;">Почніть впроваджувати доказові практики вже сьогодні. Завантажте чеклист «Організація терапевтичного середовища» — покроковий інструмент для оцінки готовності кабінету чи класу.</p>
+      <div class="lm-form">
+        <input type="email" placeholder="Робоча пошта">
+        <a class="btn btn-primary" href="#">Отримати матеріали</a>
+      </div>
+      <p class="lm-note">Матеріал надсилається на пошту. Без спаму, відписатися можна в будь-який момент.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BLOCK 8 — FOOTER ============ -->
+<footer id="contacts">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="brand" style="margin-bottom:14px;">
+          <div class="mark">МІ</div>
+          <div class="name" style="color:#fff;">МІІО<span style="color:#8fa0bd;">Міжнародний Інститут Інклюзивної Освіти</span></div>
+        </div>
+        <p style="font-size:13.5px; color:#9fadc6; max-width:280px; margin-bottom:16px;">Міжнародні стандарти та доказові практики для фахівців, що працюють з розвитком та поведінкою.</p>
+        <div class="foot-social">
+          <div class="soc">FB</div>
+          <div class="soc">IG</div>
+          <div class="soc">IN</div>
+        </div>
+      </div>
+      <div>
+        <h5>Розділи</h5>
+        <a href="#philosophy">Про інститут</a>
+        <a href="#forwhom">Для кого</a>
+        <a href="#programs">Освітні програми</a>
+        <a href="#tools">Бібліотека інструментів</a>
+        <a href="#articles">Статті</a>
+      </div>
+      <div>
+        <h5>Інститут</h5>
+        <a href="#council">Експертна рада</a>
+        <a href="#cases">Кейси</a>
+        <a href="#centers">Карта центрів</a>
+        <a href="#">Політика конфіденційності</a>
+        <a href="#">Правила використання матеріалів</a>
+      </div>
+      <div>
+        <h5>Контакти</h5>
+        <a href="mailto:info@miio.ua">info@miio.ua</a>
+        <a href="#">+380 (00) 000-00-00</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Міжнародний Інститут Інклюзивної Освіти (МІІО)</span>
+      <span><a href="#">Політика конфіденційності</a> · <a href="#">Правила використання матеріалів</a></span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
